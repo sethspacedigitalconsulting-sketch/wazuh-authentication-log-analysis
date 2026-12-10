@@ -29,21 +29,23 @@ This was a controlled test, not evidence of an attacker.
 
 ### Other observed event
 
-A separate event targeted the Windows account `MS29`. The event listed `chrome.exe` as the process and `Advapi` as the logon process. I refreshed a page in Chrome at approximately the same time, so that activity may be related; the event alone cannot confirm the cause.
+A separate event targeted my local Windows account (redacted). The event listed `chrome.exe` as the process and `Advapi` as the logon process. I refreshed a page in Chrome at approximately the same time, so that activity may be related; the event alone cannot confirm the cause.
 
 - Event ID: 4625
-- Target account: `MS29`
+- Target account: local account (redacted)
 - Logon type: 2 (interactive)
-- Source address: `::1` in one event; blank in another
+- Source address: blank in the reviewed event
 - Failure reason: `%%2313`
-- Substatus: `0xc000006e` (account restriction)
+- Status and substatus: `0xc000006e` (account restriction)
 - Wazuh alert: `Logon Failure - Unknown user or bad password`
+- Windows event time: `2026-12-10T06:27:01.0293963Z` (UTC)
+- Wazuh dashboard timestamp: `Dec 10, 2026 @ 10:59:50.889`
 
-The failure-reason field is generic, while the substatus indicates an account restriction. I have not determined which restriction applied. The timing makes the Chrome page refresh a possible explanation, but this remains unconfirmed.
+These are separate timestamp fields. Their difference alone does not establish the cause or indicate that the records are different events. The failure reason is generic, while the status and substatus indicate an account restriction. I have not determined which restriction applied. The Chrome page refresh is a possible explanation, but this remains unconfirmed.
 
 ## Assessment
 
-The lab-only `WazuhLabFake` event confirmed that Windows failed-logon telemetry reached Wazuh and produced an alert. The separate `MS29` event is documented as an unexplained failure with a possible connection to Chrome activity. Neither event, by itself, establishes malicious activity.
+The lab-only `WazuhLabFake` event confirmed that Windows failed-logon telemetry reached Wazuh and produced an alert. The separate event is documented as an unexplained failure with a possible connection to Chrome activity. Neither event, by itself, establishes malicious activity.
 
 ## What I learned
 
@@ -54,4 +56,4 @@ The lab-only `WazuhLabFake` event confirmed that Windows failed-logon telemetry 
 
 ## Privacy
 
-Screenshots and examples should be reviewed and redacted before public sharing. Do not publish passwords, authentication keys, security identifiers (SIDs), personal account details, or unredacted host and network information.
+Before public sharing, redact passwords, authentication keys, security identifiers (SIDs), personal account details, and identifying host or network information from screenshots and examples.
